@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%">
+  <defs>
+    <!-- Background Radial Glow -->
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35" />
+      <stop offset="40%" stop-color="#06b6d4" stop-opacity="0.2" />
+      <stop offset="70%" stop-color="#10b981" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#121212" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Prism Gradient (Purple to Cyan/Emerald) -->
+    <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa" />
+      <stop offset="35%" stop-color="#818cf8" />
+      <stop offset="70%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+
+    <!-- Glass Surface Specular Highlight -->
+    <linearGradient id="glassSpecular" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.25" />
+    </linearGradient>
+
+    <!-- Glow Filter for Satellite Orbs -->
+    <filter id="glowCyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowEmerald" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Subtle Drop Shadow for Badge -->
+    <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#06b6d4" flood-opacity="0.3" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <style>
+    .brand-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      fill: #ffffff;
+      letter-spacing: -0.03em;
+    }
+    .brand-subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      fill: #94a3b8;
+      letter-spacing: 0.01em;
+    }
+    .monogram {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'SF Pro Display', sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      fill: #090d16;
+      letter-spacing: -0.05em;
+    }
+  </style>
+
+  <!-- Ambient Glow Background -->
+  <rect x="250" y="10" width="300" height="220" rx="110" fill="url(#bgGlow)" />
+
+  <!-- Outer Orbital Ring -->
+  <circle cx="400" cy="115" r="82" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="140 10 90 12" />
+
+  <!-- Orbital Satellite Orbs -->
+  <circle cx="342" cy="62" r="5.5" fill="#67e8f9" filter="url(#glowCyan)" />
+  <circle cx="456" cy="168" r="4.5" fill="#34d399" filter="url(#glowEmerald)" />
+
+  <!-- 3D Glass Prism Badge -->
+  <g filter="url(#badgeShadow)">
+    <rect x="342" y="57" width="116" height="116" rx="26" fill="url(#prismGrad)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.5" />
+    <!-- Glass Highlight Overlay -->
+    <rect x="342" y="57" width="116" height="116" rx="26" fill="url(#glassSpecular)" />
+    <!-- Sharp VT Monogram -->
+    <text x="400" y="133" text-anchor="middle" class="monogram">VT</text>
+  </g>
+
+  <!-- Typography -->
+  <text x="400" y="226" text-anchor="middle" class="brand-title">VentureTwin</text>
+  <text x="400" y="256" text-anchor="middle" class="brand-subtitle">Autonomous Executive Digital Twin &amp; Flight Simulator</text>
+</svg>

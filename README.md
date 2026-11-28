@@ -1,6 +1,10 @@
 <span id="venturetwin"></span>
 <p align="center">
-  <img src="docs/assets/readme/venturetwin-logo.png" alt="VentureTwin — Autonomous Executive Digital Twin & Flight Simulator" width="380">
+  <img src="docs/assets/readme/venturetwin-logo.png" alt="VentureTwin — Autonomous Executive Digital Twin & Flight Simulator" width="460">
+</p>
+
+<p align="center">
+  <a href="https://venturetwin-ii0a.onrender.com/"><img src="https://img.shields.io/badge/🌐%20Live%20Public%20Simulation-Launch%20App-00C7B7?style=for-the-badge&logo=render&logoColor=white" alt="Live Public Simulation"></a>
 </p>
 
 <p align="center">
@@ -43,6 +47,9 @@ VentureTwin unites two operational decision intelligence paradigms:
 > [!IMPORTANT]
 > **The Core Architectural Thesis:**
 > *"Agents propose bounded assumptions. Deterministic Python calculates outcomes. Algorithmic verification checks the decisions."*
+
+> [!TIP]
+> 🚀 **Live Interactive Public Simulation:** Test the full multi-agent orchestration and interactive boardroom live in your browser right now at **[https://venturetwin-ii0a.onrender.com/](https://venturetwin-ii0a.onrender.com/)** (zero installation or API keys required).
 
 <p align="center">
   <img src="docs/assets/readme/live-boardroom-console.jpg" alt="VentureTwin Live Boardroom Console" width="100%">
@@ -323,9 +330,22 @@ Verified directly from [`pyproject.toml`](pyproject.toml) and [`ui/package.json`
 
 ## 11. Quick Start
 
-Run VentureTwin locally in **mock mode** with zero external API keys required:
+### Option A: Try the Live Public Web Demo (Zero Install)
 
-### 1. Clone & Set Up Backend
+Evaluate the full flight simulator and multi-agent boardroom instantly in your browser:
+
+👉 **[https://venturetwin-ii0a.onrender.com/](https://venturetwin-ii0a.onrender.com/)**
+
+- **Zero API keys or local setup required** (operates in high-speed deterministic mock mode).
+- Ask strategic questions, trigger the 10-node DAG, view choreographed agent activity, and download verified decision reports.
+
+---
+
+### Option B: Run Locally (Mock or Live LLM Mode)
+
+Run VentureTwin on your local machine:
+
+#### 1. Clone & Set Up Backend
 
 ```bash
 git clone https://github.com/omsrajput977/VentureTwin.git
