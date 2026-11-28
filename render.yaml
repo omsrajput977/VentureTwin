@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: venturetwin
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && cd ui && npm install && npm run build && cd .."
+    startCommand: "uvicorn api.app:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: LLM_MODE
+        value: mock
+      - key: LLM_PROVIDER
+        value: mock

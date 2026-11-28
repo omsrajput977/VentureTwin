@@ -835,3 +835,18 @@ async def auth_forgot_password(req: ForgotPasswordRequest):
         "message": "If this email belongs to a registered executive, recovery instructions have been initiated."
     }
 
+@app.get("/{full_path:path}")
+async def catch_all(full_path: str):
+    """Fallback route to serve React SPA for any client-side routes."""
+    if full_path.startswith("api/") or full_path.startswith("assets/") or full_path.startswith("agents/"):
+        raise HTTPException(status_code=404, detail="Not Found")
+    dist_index = os.path.join(os.path.dirname(__file__), "..", "ui", "dist", "index.html")
+    if os.path.exists(dist_index):
+        return FileResponse(dist_index)
+    return {
+        "name": "VentureTwin API",
+        "description": "SwarmFlow Multi-Agent Task Coordination Engine",
+        "status": "healthy"
+    }
+
+
